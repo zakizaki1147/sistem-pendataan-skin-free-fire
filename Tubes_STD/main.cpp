@@ -10,6 +10,8 @@ int main() {
         cout << "Pilih Menu : ";
         //cek 123
         //siap diterima
+        //tungtang
+        //tutungtang
         //cobain dong
         cin >> pilihan;
 
