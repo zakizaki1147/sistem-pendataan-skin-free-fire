@@ -9,6 +9,7 @@ int main() {
 
         cout << "Pilih Menu : ";
         //cek 123
+        //siap diterima
         cin >> pilihan;
 
     }
