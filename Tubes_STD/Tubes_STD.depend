@@ -1,0 +1,12 @@
+# depslib dependency file v1.0
+1796625243 source:d:\fasha\tugas_kuliah\semester-3\struktur-data\tubes\sistem-pendataan-skin-free-fire\tubes_std\main.cpp
+	<iostream>
+
+1796626080 source:d:\fasha\tugas_kuliah\semester-3\struktur-data\tubes\sistem-pendataan-skin-free-fire\tubes_std\freefire.cpp
+	"freefire.h"
+	<iostream>
+
+1796626182 d:\fasha\tugas_kuliah\semester-3\struktur-data\tubes\sistem-pendataan-skin-free-fire\tubes_std\freefire.h
+	<iostream>
+	<string>
+

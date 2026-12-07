@@ -16,12 +16,14 @@ struct Skin {
 typedef struct elemenSenjata *adrSenjata;
 typedef struct elemenSkin *adrSkin;
 
+struct ListSkin {
+    adrSkin first;
+};
 struct elemenSenjata {
     Senjata info;
     adrSenjata next;
     adrSenjata prev;
     ListSkin skin;
-    //
 };
 
 struct elemenSkin {
@@ -34,9 +36,6 @@ struct ListSenjata {
     adrSenjata last;
 };
 
-struct ListSkin {
-    adrSkin first;
-};
 
 void createListSenjata(ListSenjata &L);
 bool isEmptySenjata(ListSenjata L);

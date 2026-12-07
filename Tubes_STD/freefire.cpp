@@ -28,7 +28,6 @@ adrSkin createElementSkin(string namaSkin, string kelangkaan) {
     p->info.namaSkin = namaSkin;
     p->info.kelangkaan = kelangkaan;
     p->next = nullptr;
-    p->prev = nullptr;
     return p;
 }
 
