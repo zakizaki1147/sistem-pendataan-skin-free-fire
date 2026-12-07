@@ -8,11 +8,17 @@ void createListSenjata(ListSenjata &L) {
     L.last = nullptr;
 }
 
+void createListSkin(ListSkin &L){
+    L.first = nullptr;
+}
+
 bool isEmptySenjata(ListSenjata L) {
     return L.first == nullptr;
 }
 
-bool isEmptySkin();//
+bool isEmptySkin(ListSkin L){
+    return L.first == nullptr;
+}
 
 adrSenjata createElementSenjata(string namaSenjata, string jenis) {
     adrSenjata p = new elemenSenjata;
@@ -32,8 +38,9 @@ adrSkin createElementSkin(string namaSkin, string kelangkaan) {
 }
 
 void addSenjata(ListSenjata &L, adrSenjata p);
-
-void addSkin(); //kosong pak
+void addSkin(ListSenjata &L1, ListSkin L2, std::string namaSenjata, std::string namaSkin);
+void deleteSenjata(ListSenjata &L, std::string namaSenjata);
+void deleteSkin(ListSenjata &L, std::string namaSenjata, std::string namaSkin);
 
 adrSenjata searchSenjata(ListSenjata L, string namaSenjata) {
     adrSenjata p = L.first;
@@ -45,5 +52,7 @@ adrSenjata searchSenjata(ListSenjata L, string namaSenjata) {
     }
     return nullptr;
 }
+
+adrSkin searchSkin(ListSkin L, std::string namaSkin);
 
 void displayList(ListSenjata L);
