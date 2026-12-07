@@ -8,6 +8,7 @@ int main() {
         cout << "1. Tambah Senjata\n2. Hapus Senjata\n3. Cari Senjata\n4. Tambah Skin\n5. Hapus Skin\n6. Cari Skin\n7. Tampilkan Info\n0. Keluar Dari Free Fire" << endl;
 
         cout << "Pilih Menu : ";
+        //cek 123
         cin >> pilihan;
 
     }
