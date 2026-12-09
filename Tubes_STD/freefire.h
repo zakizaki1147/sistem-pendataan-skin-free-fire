@@ -12,7 +12,7 @@ struct Weapon {
 struct Skin {
     std::string idSkin;
     std::string namaSkin;
-    std::string kelangkaan;
+    int kelangkaan;
 };
 
 typedef struct elemenWeapon *adrWeapon;
@@ -44,7 +44,7 @@ void createListSkin(ListSkin &L);
 bool isEmptyWeapon(ListWeapon L);
 bool isEmptySkin(ListSkin L);//
 adrWeapon createElementWeapon(std::string idWeapon, std::string namaWeapon, std::string jenis);
-adrSkin createElementSkin(std::string idSkin, std::string namaSkin, std::string kelangkaan);
+adrSkin createElementSkin(std::string idSkin, std::string namaSkin, int kelangkaan);
 void addWeapon(ListWeapon &L, adrWeapon p);
 void addSkin(ListWeapon &L1, ListSkin L2, std::string namaWeapon, std::string namaSkin);
 void deleteWeapon(ListWeapon &L, std::string namaWeapon);

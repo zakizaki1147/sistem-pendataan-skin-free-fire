@@ -29,7 +29,7 @@ adrWeapon createElementWeapon(string idWeapon, string namaWeapon, string jenis) 
     return p;
 }
 
-adrSkin createElementSkin(string idSkin, string namaSkin, string kelangkaan) {
+adrSkin createElementSkin(string idSkin, string namaSkin, int kelangkaan) {
     adrSkin p = new elemenSkin;
     p->info.namaSkin = namaSkin;
     p->info.kelangkaan = kelangkaan;
