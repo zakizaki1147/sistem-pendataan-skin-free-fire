@@ -3,26 +3,28 @@
 #include <iostream>
 #include <string>
 
-struct Senjata {
-    std::string namaSenjata;
+struct Weapon {
+    std::string idWeapon;
+    std::string namaWeapon;
     std::string jenis;
 };
 
 struct Skin {
+    std::string idSkin;
     std::string namaSkin;
     std::string kelangkaan;
 };
 
-typedef struct elemenSenjata *adrSenjata;
+typedef struct elemenWeapon *adrWeapon;
 typedef struct elemenSkin *adrSkin;
 
 struct ListSkin {
     adrSkin first;
 };
-struct elemenSenjata {
-    Senjata info;
-    adrSenjata next;
-    adrSenjata prev;
+struct elemenWeapon {
+    Weapon info;
+    adrWeapon next;
+    adrWeapon prev;
     ListSkin skin;
 };
 
@@ -31,24 +33,24 @@ struct elemenSkin {
     adrSkin next;
 };
 
-struct ListSenjata {
-    adrSenjata first;
-    adrSenjata last;
+struct ListWeapon {
+    adrWeapon first;
+    adrWeapon last;
 };
 
 
-void createListSenjata(ListSenjata &L);
+void createListWeapon(ListWeapon &L);
 void createListSkin(ListSkin &L);
-bool isEmptySenjata(ListSenjata L);
+bool isEmptyWeapon(ListWeapon L);
 bool isEmptySkin(ListSkin L);//
-adrSenjata createElementSenjata(std::string namaSenjata, std::string jenis);
-adrSkin createElementSkin(std::string namaSkin, std::string kelangkaan);
-void addSenjata(ListSenjata &L, adrSenjata p);
-void addSkin(ListSenjata &L1, ListSkin L2, std::string namaSenjata, std::string namaSkin);
-void deleteSenjata(ListSenjata &L, std::string namaSenjata);
-void deleteSkin(ListSenjata &L, std::string namaSenjata, std::string namaSkin);
-adrSenjata searchSenjata(ListSenjata L, std::string namaSenjata);
+adrWeapon createElementWeapon(std::string idWeapon, std::string namaWeapon, std::string jenis);
+adrSkin createElementSkin(std::string idSkin, std::string namaSkin, std::string kelangkaan);
+void addWeapon(ListWeapon &L, adrWeapon p);
+void addSkin(ListWeapon &L1, ListSkin L2, std::string namaWeapon, std::string namaSkin);
+void deleteWeapon(ListWeapon &L, std::string namaWeapon);
+void deleteSkin(ListWeapon &L, std::string namaWeapon, std::string namaSkin);
+adrWeapon searchWeapon(ListWeapon L, std::string namaWeapon);
 adrSkin searchSkin(ListSkin L, std::string namaSkin);
-void displayList(ListSenjata L);
+void displayList(ListWeapon L);
 
 #endif // FREEFIRE_H_INCLUDED
