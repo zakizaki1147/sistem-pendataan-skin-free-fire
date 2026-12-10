@@ -8,16 +8,12 @@ void createListWeapon(ListWeapon &L) {
     L.last = nullptr;
 }
 
-void createListSkin(ListSkin &L){
-    L.first = nullptr;
-}
-
 bool isEmptyWeapon(ListWeapon L) {
     return L.first == nullptr;
 }
 
-bool isEmptySkin(ListSkin L){
-    return L.first == nullptr;
+bool isEmptySkin(adrSkin p){
+    return p == nullptr;
 }
 
 adrWeapon createElementWeapon(string idWeapon, string namaWeapon, string jenis) {
@@ -37,9 +33,11 @@ adrSkin createElementSkin(string idSkin, string namaSkin, int kelangkaan) {
     return p;
 }
 
-void addWeapon(ListWeapon &L, adrWeapon p);
-void addSkin(ListWeapon &L1, ListSkin L2, string namaWeapon, string namaSkin);
+void insertLastWeapon(ListWeapon &L, string namaWeapon);
+void insertLastSkin(adrWeapon p, string namaSkin);
+
 void deleteWeapon(ListWeapon &L, string namaWeapon);
+void emptyListSkin(adrWeapon p);
 void deleteSkin(ListWeapon &L, string namaWeapon, string namaSkin);
 
 adrWeapon searchWeapon(ListWeapon L, string namaWeapon) {
@@ -53,6 +51,47 @@ adrWeapon searchWeapon(ListWeapon L, string namaWeapon) {
     return nullptr;
 }
 
-adrSkin searchSkin(ListSkin L, string namaSkin);
+adrSkin searchSkin(adrWeapon p, string namaSkin){
+    adrSkin q;
 
-void displayList(ListWeapon L);
+    if(p == nullptr){
+        return nullptr;
+    }
+
+    q = p->firstSkin;
+
+    while(q != nullptr){
+        if(q->info.namaSkin == namaSkin){
+            return q;
+        }
+        q = q->next;
+    }
+    return nullptr;
+}
+
+int countTotalWeapon(ListWeapon L);
+int countTotalSkin(ListWeapon L);
+int countSkinByWeapon(adrWeapon p);
+
+adrSkin getHighestRaritySkin(adrWeapon p);
+adrSkin getLowestRaritySkin(adrWeapon p);
+
+void displayList(ListWeapon L){
+    adrWeapon p;
+    adrSkin q;
+    p = L.first;
+
+    while(p != nullptr){
+        cout << "id senjata: " << p->info.idWeapon << endl;
+        cout << "nama senjata: " << p->info.namaWeapon << endl;
+        cout << "jenis senjata: " << p->info.jenis << endl;
+        q = p->firstSkin;
+        while(q != nullptr){
+            cout << "id skin: " << q->info.idSkin << endl;
+            cout << "nama skin: " << q->info.namaSkin << endl;
+            cout << "kelangkaan: " << q->info.kelangkaan << endl;
+            q = q->next;
+        }
+        p = p->next;
+    };
+}
