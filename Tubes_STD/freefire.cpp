@@ -33,10 +33,30 @@ adrSkin createElementSkin(string idSkin, string namaSkin, int kelangkaan) {
     return p;
 }
 
-void insertLastWeapon(ListWeapon &L, string namaWeapon);
-void insertLastSkin(adrWeapon p, string namaSkin);
+void insertLastWeapon(ListWeapon &L, string namaWeapon){
+    adrWeapon p;
 
-void deleteWeapon(ListWeapon &L, string namaWeapon);
+    if(L.first != nullptr){
+        p->prev = L.last;
+        L.last->next = p;
+        L.last = p;
+    }else{
+        L.first = p;
+        L.last = p;
+    }
+}
+void insertLastSkin(adrWeapon p, string namaSkin){
+    //adrSkin q;
+    //q = p->firstSkin;//
+
+    //if(p != nullptr){
+    //    while(q->next != nullptr){
+    //        q = q->next;
+    //    }
+    //}
+}
+
+void deleteWeapon(ListWeapon &L, string namaWeapon){}
 void emptyListSkin(adrWeapon p);
 void deleteSkin(ListWeapon &L, string namaWeapon, string namaSkin);
 
@@ -69,9 +89,52 @@ adrSkin searchSkin(adrWeapon p, string namaSkin){
     return nullptr;
 }
 
-int countTotalWeapon(ListWeapon L);
-int countTotalSkin(ListWeapon L);
-int countSkinByWeapon(adrWeapon p);
+int countTotalWeapon(ListWeapon L){
+    adrWeapon p;
+    int sum = 0;
+    p = L.first;
+
+    while(p != nullptr){
+        sum++;
+        p = p->next;
+    }
+
+    return sum;
+}
+int countTotalSkin(ListWeapon L){
+    adrWeapon p;
+    adrSkin q;
+    int sum = 0;
+    p = L.first;
+
+    while(p != nullptr){
+        q = p->firstSkin;
+        while(q != nullptr){
+            sum++;
+            q = q->next;
+        }
+        p = p->next;
+    }
+
+    return sum;
+}
+
+int countSkinByWeapon(adrWeapon p){
+    int sum = 0;
+    adrSkin q;
+
+    if(p != nullptr){
+        q = p->firstSkin;
+        if(q != nullptr){
+            while(q != nullptr){
+                sum++;
+                q = q->next;
+            }
+        }
+    }
+
+    return sum;
+}
 
 adrSkin getHighestRaritySkin(adrWeapon p);
 adrSkin getLowestRaritySkin(adrWeapon p);
