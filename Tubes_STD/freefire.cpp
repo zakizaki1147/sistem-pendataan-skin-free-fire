@@ -63,8 +63,17 @@ void insertLastSkin(adrWeapon p, adrSkin q){
 void deleteWeapon(ListWeapon &L, string namaWeapon){
 
 }
-void emptyListSkin(adrWeapon p);
-void deleteSkin(ListWeapon &L, string namaWeapon, string namaSkin);
+void emptyListSkin(adrWeapon p){
+    if(p != nullptr){
+
+    }
+}
+void deleteSkin(ListWeapon &L, string namaWeapon, string namaSkin){
+    adrWeapon p;
+    adrSkin q;
+
+
+}
 
 adrWeapon searchWeapon(ListWeapon L, string namaWeapon) {
     adrWeapon p = L.first;
