@@ -33,7 +33,7 @@ adrSkin createElementSkin(string idSkin, string namaSkin, int kelangkaan) {
     return p;
 }
 
-void insertLastWeapon(ListWeapon &L, adrWeapon){
+void insertLastWeapon(ListWeapon &L, adrWeapon p){
     if(L.first != nullptr){
         p->prev = L.last;
         L.last->next = p;
@@ -43,15 +43,21 @@ void insertLastWeapon(ListWeapon &L, adrWeapon){
         L.last = p;
     }
 }
-void insertLastSkin(adrWeapon p, string namaSkin){
-    //adrSkin q;
-    //q = p->firstSkin;//
-
-    //if(p != nullptr){
-    //    while(q->next != nullptr){
-    //        q = q->next;
-    //    }
-    //}
+void insertLastSkin(adrWeapon p, adrSkin q){
+    if(p != nullptr && q != nullptr){
+        if(searchSkin(p, q->info.namaSkin) != nullptr){
+            if(p->firstSkin != nullptr){
+                adrSkin r;
+                r = p->firstSkin;
+                while(r->next != nullptr){
+                    r = r->next;
+                }
+                r->next = q;
+            }else{
+                p->firstSkin = q;
+            }
+        }
+    }
 }
 
 void deleteWeapon(ListWeapon &L, string namaWeapon){
