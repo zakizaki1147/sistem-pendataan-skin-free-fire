@@ -104,7 +104,7 @@ void deleteSkin(ListWeapon &L, string namaWeapon, string namaSkin){
     adrWeapon p;
     adrSkin q;
 
-    adrWeapon p = searchWeapon(L, namaWeapon);
+    p = searchWeapon(L, namaWeapon);
     if (p == nullptr || p->firstSkin == nullptr) {
         return;
     }
