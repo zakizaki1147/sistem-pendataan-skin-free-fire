@@ -43,6 +43,7 @@ void insertLastWeapon(ListWeapon &L, adrWeapon p){
         L.last = p;
     }
 }
+
 void insertLastSkin(adrWeapon p, adrSkin q){
     if(p != nullptr && q != nullptr){
         if(searchSkin(p, q->info.namaSkin) != nullptr){
@@ -61,18 +62,69 @@ void insertLastSkin(adrWeapon p, adrSkin q){
 }
 
 void deleteWeapon(ListWeapon &L, string namaWeapon){
+    adrWeapon p = searchWeapon(L, namaWeapon);
+    if (p == nullptr) {
+        return;
+    }
 
-}
-void emptyListSkin(adrWeapon p){
-    if(p != nullptr){
+    emptyListSkin(p);
 
+    if (p == L.first && p == L.last) {
+        L.first = nullptr;
+        L.last = nullptr;
+    } else if (p == L.first) {
+        L.first = p->next;
+        L.first->prev = nullptr;
+        p->next = nullptr;
+    } else if (p == L.last) {
+        L.last = p->prev;
+        L.last->next = nullptr;
+        p->prev = nullptr;
+    } else {
+        p->prev->next = p->next;
+        p->next->prev = p->prev;
+        p->next = nullptr;
+        p->prev = nullptr;
     }
 }
+
+void emptyListSkin(adrWeapon p){
+    if(p != nullptr){
+        return;
+    }
+
+    while(p->firstSkin != nullptr){
+        adrSkin temp = p->firstSkin;
+        p->firstSkin = temp->next;
+        temp->next = nullptr;
+    }
+}
+
 void deleteSkin(ListWeapon &L, string namaWeapon, string namaSkin){
     adrWeapon p;
     adrSkin q;
 
+    adrWeapon p = searchWeapon(L, namaWeapon);
+    if (p == nullptr || p->firstSkin == nullptr) {
+        return;
+    }
 
+    adrSkin curr = p->firstSkin;
+    adrSkin prevSkin = nullptr;
+
+    while (curr != nullptr && curr->info.namaSkin != namaSkin) {
+        prevSkin = curr;
+        curr = curr->next;
+    }
+
+    if (curr != nullptr) {
+        if (prevSkin == nullptr) {
+            p->firstSkin = curr->next;
+        } else {
+            prevSkin->next = curr->next;
+        }
+        curr->next = nullptr;
+    }
 }
 
 adrWeapon searchWeapon(ListWeapon L, string namaWeapon) {
@@ -116,6 +168,7 @@ int countTotalWeapon(ListWeapon L){
 
     return sum;
 }
+
 int countTotalSkin(ListWeapon L){
     adrWeapon p;
     adrSkin q;
@@ -167,6 +220,7 @@ adrSkin getHighestRaritySkin(adrWeapon p){
     }
     return highest;
 }
+
 adrSkin getLowestRaritySkin(adrWeapon p){
     adrSkin lowest;
     adrSkin q;
