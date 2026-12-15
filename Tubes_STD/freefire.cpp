@@ -18,8 +18,10 @@ bool isEmptySkin(adrSkin p){
 
 adrWeapon createElementWeapon(string idWeapon, string namaWeapon, string jenis) {
     adrWeapon p = new elemenWeapon;
+    p->info.idWeapon = idWeapon;
     p->info.namaWeapon = namaWeapon;
     p->info.jenis = jenis;
+    p->firstSkin = nullptr;
     p->next = nullptr;
     p->prev = nullptr;
     return p;
@@ -27,6 +29,7 @@ adrWeapon createElementWeapon(string idWeapon, string namaWeapon, string jenis) 
 
 adrSkin createElementSkin(string idSkin, string namaSkin, int kelangkaan) {
     adrSkin p = new elemenSkin;
+    p->info.idSkin = idSkin;
     p->info.namaSkin = namaSkin;
     p->info.kelangkaan = kelangkaan;
     p->next = nullptr;
@@ -102,7 +105,6 @@ void emptyListSkin(adrWeapon p){
 
 void deleteSkin(ListWeapon &L, string namaWeapon, string namaSkin){
     adrWeapon p;
-    adrSkin q;
 
     p = searchWeapon(L, namaWeapon);
     if (p == nullptr || p->firstSkin == nullptr) {
@@ -238,22 +240,31 @@ adrSkin getLowestRaritySkin(adrWeapon p){
     return lowest;
 }
 
-void displayList(ListWeapon L){
-    adrWeapon p;
-    adrSkin q;
+void displayList(ListWeapon L){adrWeapon p;
     p = L.first;
+    adrSkin q;
+    int i = 1;
 
     while(p != nullptr){
-        cout << "id senjata: " << p->info.idWeapon << endl;
-        cout << "nama senjata: " << p->info.namaWeapon << endl;
-        cout << "jenis senjata: " << p->info.jenis << endl;
+        cout << "[i] Informasi Weapon Ke-" << i << ":" << endl;
+        cout << "[-] ID Weapon: " << p->info.idWeapon << endl;
+        cout << "[-] Nama Weapon: " << p->info.namaWeapon << endl;
+        cout << "[-] Jenis Weapon: " << p->info.jenis << endl;
+        cout << "[-] Daftar Skin:";
         q = p->firstSkin;
-        while(q != nullptr){
-            cout << "id skin: " << q->info.idSkin << endl;
-            cout << "nama skin: " << q->info.namaSkin << endl;
-            cout << "kelangkaan: " << q->info.kelangkaan << endl;
-            q = q->next;
+        if (q == nullptr) {
+            cout << " Skin masih kosong!" << endl;
+            cout << endl;
+        } else {
+            while(q != nullptr){
+                cout << endl;
+                cout << "[-] ID Skin: " << q->info.idSkin << endl;
+                cout << "[-] Nama Skin: " << q->info.namaSkin << endl;
+                cout << "[-] Kelangkaan Skin: " << q->info.kelangkaan << endl;
+                q = q->next;
+            }
         }
+        i++;
         p = p->next;
-    };
+    }
 }
