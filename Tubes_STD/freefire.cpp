@@ -12,7 +12,7 @@ bool isEmptyWeapon(ListWeapon L) {
     return L.first == nullptr;
 }
 
-bool isEmptySkin(adrSkin p){
+bool isEmptySkin(adrSkin p) {
     return p == nullptr;
 }
 
@@ -36,35 +36,54 @@ adrSkin createElementSkin(string idSkin, string namaSkin, int kelangkaan) {
     return p;
 }
 
-void insertLastWeapon(ListWeapon &L, adrWeapon p){
-    if(L.first != nullptr){
+void insertLastWeapon(ListWeapon &L, adrWeapon p) {
+    if (L.first != nullptr) {
         p->prev = L.last;
         L.last->next = p;
         L.last = p;
-    }else{
+    } else {
         L.first = p;
         L.last = p;
     }
 }
 
-void insertLastSkin(adrWeapon p, adrSkin q){
-    if(p != nullptr && q != nullptr){
-        if(searchSkin(p, q->info.namaSkin) != nullptr){
-            if(p->firstSkin != nullptr){
+void insertLastSkin(adrWeapon p, adrSkin q) {
+    if (p != nullptr && q != nullptr) {
+        if (searchSkin(p, q->info.namaSkin) == nullptr) {
+            if (p->firstSkin != nullptr) {
                 adrSkin r;
                 r = p->firstSkin;
-                while(r->next != nullptr){
+                while (r->next != nullptr) {
                     r = r->next;
                 }
                 r->next = q;
-            }else{
+            } else {
                 p->firstSkin = q;
             }
         }
     }
 }
 
-void deleteWeapon(ListWeapon &L, string namaWeapon){
+void initializeData(ListWeapon &L) {
+    adrWeapon p1 = createElementWeapon("W-001", "M1014", "Shotguns");
+    insertLastWeapon(L, p1);
+    adrWeapon p2 = createElementWeapon("W-002", "Scar-L", "Rifles");
+    insertLastWeapon(L, p2);
+    adrWeapon p3 = createElementWeapon("W-003", "AWM", "Snipers");
+    insertLastWeapon(L, p3);
+    adrSkin q1 = createElementSkin("S-001", "Death's_Eye", 2);
+    insertLastSkin(p1, q1);
+    adrSkin q2 = createElementSkin("S-002", "Mamba_Gnaw", 2);
+    insertLastSkin(p1, q2);
+    adrSkin q3 = createElementSkin("S-003", "Cupid", 3);
+    insertLastSkin(p2, q3);
+    adrSkin q4 = createElementSkin("S-004", "Lucky_Koi", 3);
+    insertLastSkin(p3, q4);
+    adrSkin q5 = createElementSkin("S-005", "Booyah_Day", 2);
+    insertLastSkin(p3, q5);
+}
+
+void deleteWeapon(ListWeapon &L, string namaWeapon) {
     adrWeapon p = searchWeapon(L, namaWeapon);
     if (p == nullptr) {
         return;
@@ -91,19 +110,19 @@ void deleteWeapon(ListWeapon &L, string namaWeapon){
     }
 }
 
-void emptyListSkin(adrWeapon p){
-    if(p != nullptr){
+void emptyListSkin(adrWeapon p) {
+    if (p != nullptr) {
         return;
     }
 
-    while(p->firstSkin != nullptr){
+    while (p->firstSkin != nullptr) {
         adrSkin temp = p->firstSkin;
         p->firstSkin = temp->next;
         temp->next = nullptr;
     }
 }
 
-void deleteSkin(ListWeapon &L, string namaWeapon, string namaSkin){
+void deleteSkin(ListWeapon &L, string namaWeapon, string namaSkin) {
     adrWeapon p;
 
     p = searchWeapon(L, namaWeapon);
@@ -131,8 +150,8 @@ void deleteSkin(ListWeapon &L, string namaWeapon, string namaSkin){
 
 adrWeapon searchWeapon(ListWeapon L, string namaWeapon) {
     adrWeapon p = L.first;
-    while(p != nullptr){
-        if(p->info.namaWeapon == namaWeapon){
+    while (p != nullptr){
+        if (p->info.namaWeapon == namaWeapon) {
             return p;
         }
         p = p->next;
@@ -140,17 +159,17 @@ adrWeapon searchWeapon(ListWeapon L, string namaWeapon) {
     return nullptr;
 }
 
-adrSkin searchSkin(adrWeapon p, string namaSkin){
+adrSkin searchSkin(adrWeapon p, string namaSkin) {
     adrSkin q;
 
-    if(p == nullptr){
+    if (p == nullptr) {
         return nullptr;
     }
 
     q = p->firstSkin;
 
-    while(q != nullptr){
-        if(q->info.namaSkin == namaSkin){
+    while (q != nullptr) {
+        if (q->info.namaSkin == namaSkin) {
             return q;
         }
         q = q->next;
@@ -158,12 +177,12 @@ adrSkin searchSkin(adrWeapon p, string namaSkin){
     return nullptr;
 }
 
-int countTotalWeapon(ListWeapon L){
+int countTotalWeapon(ListWeapon L) {
     adrWeapon p;
     int sum = 0;
     p = L.first;
 
-    while(p != nullptr){
+    while (p != nullptr) {
         sum++;
         p = p->next;
     }
@@ -171,15 +190,15 @@ int countTotalWeapon(ListWeapon L){
     return sum;
 }
 
-int countTotalSkin(ListWeapon L){
+int countTotalSkin(ListWeapon L) {
     adrWeapon p;
     adrSkin q;
     int sum = 0;
     p = L.first;
 
-    while(p != nullptr){
+    while (p != nullptr) {
         q = p->firstSkin;
-        while(q != nullptr){
+        while (q != nullptr) {
             sum++;
             q = q->next;
         }
@@ -189,14 +208,14 @@ int countTotalSkin(ListWeapon L){
     return sum;
 }
 
-int countSkinByWeapon(adrWeapon p){
+int countSkinByWeapon(adrWeapon p) {
     int sum = 0;
     adrSkin q;
 
-    if(p != nullptr){
+    if (p != nullptr) {
         q = p->firstSkin;
-        if(q != nullptr){
-            while(q != nullptr){
+        if (q != nullptr) {
+            while (q != nullptr) {
                 sum++;
                 q = q->next;
             }
@@ -206,15 +225,15 @@ int countSkinByWeapon(adrWeapon p){
     return sum;
 }
 
-adrSkin getHighestRaritySkin(adrWeapon p){
+adrSkin getHighestRaritySkin(adrWeapon p) {
     adrSkin highest;
     adrSkin q;
 
-    if(p != nullptr && p->firstSkin != nullptr){
+    if (p != nullptr && p->firstSkin != nullptr) {
         highest = p->firstSkin;
         q = p->firstSkin->next;
-        while(q != nullptr){
-            if(q->info.kelangkaan > highest->info.kelangkaan){
+        while (q != nullptr) {
+            if (q->info.kelangkaan > highest->info.kelangkaan) {
                 highest = q;
             }
             q = q->next;
@@ -223,15 +242,15 @@ adrSkin getHighestRaritySkin(adrWeapon p){
     return highest;
 }
 
-adrSkin getLowestRaritySkin(adrWeapon p){
+adrSkin getLowestRaritySkin(adrWeapon p) {
     adrSkin lowest;
     adrSkin q;
 
-    if(p != nullptr && p->firstSkin != nullptr){
+    if (p != nullptr && p->firstSkin != nullptr) {
         lowest = p->firstSkin;
         q = p->firstSkin->next;
-        while(q != nullptr){
-            if(q->info.kelangkaan < lowest->info.kelangkaan){
+        while (q != nullptr) {
+            if (q->info.kelangkaan < lowest->info.kelangkaan) {
                 lowest = q;
             }
             q = q->next;
@@ -240,31 +259,51 @@ adrSkin getLowestRaritySkin(adrWeapon p){
     return lowest;
 }
 
-void displayList(ListWeapon L){adrWeapon p;
+void displayList(ListWeapon L) {
+    adrWeapon p;
     p = L.first;
     adrSkin q;
     int i = 1;
 
-    while(p != nullptr){
+    while (p != nullptr) {
         cout << "[i] Informasi Weapon Ke-" << i << ":" << endl;
-        cout << "[-] ID Weapon: " << p->info.idWeapon << endl;
-        cout << "[-] Nama Weapon: " << p->info.namaWeapon << endl;
-        cout << "[-] Jenis Weapon: " << p->info.jenis << endl;
-        cout << "[-] Daftar Skin:";
-        q = p->firstSkin;
-        if (q == nullptr) {
-            cout << " Skin masih kosong!" << endl;
-            cout << endl;
-        } else {
-            while(q != nullptr){
-                cout << endl;
-                cout << "[-] ID Skin: " << q->info.idSkin << endl;
-                cout << "[-] Nama Skin: " << q->info.namaSkin << endl;
-                cout << "[-] Kelangkaan Skin: " << q->info.kelangkaan << endl;
-                q = q->next;
-            }
-        }
+        displayWeaponDetail(p);
         i++;
         p = p->next;
+    }
+}
+
+void displayWeaponDetail(adrWeapon p) {
+    if (p == nullptr) {
+        cout << "[!] Data weapon tidak ditemukan." << endl;
+        return;
+    }
+
+    cout << "[-] ID Weapon: " << p->info.idWeapon << endl;
+    cout << "[-] Nama Weapon: " << p->info.namaWeapon << endl;
+    cout << "[-] Jenis Weapon: " << p->info.jenis << endl;
+    cout << "[-] Daftar Skin:";
+
+    adrSkin q = p->firstSkin;
+    if (q == nullptr) {
+        cout << " Skin masih kosong.\n" << endl;
+    } else {
+        while (q != nullptr) {
+            string kelangkaanStr = "";
+            switch (q->info.kelangkaan) {
+                case 1: kelangkaanStr = "Uncommon"; break;
+                case 2: kelangkaanStr = "Rare"; break;
+                case 3: kelangkaanStr = "Epic"; break;
+                case 4: kelangkaanStr = "Mythic"; break;
+                case 5: kelangkaanStr = "Artifact"; break;
+            }
+
+            cout << endl;
+            cout << "    [-] ID Skin: " << q->info.idSkin << endl;
+            cout << "    [-] Nama Skin: " << q->info.namaSkin << endl;
+            cout << "    [-] Kelangkaan Skin: " << kelangkaanStr << endl;
+            q = q->next;
+        }
+        cout << endl;
     }
 }

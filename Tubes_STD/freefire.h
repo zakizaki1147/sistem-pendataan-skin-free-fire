@@ -46,6 +46,8 @@ adrSkin createElementSkin(std::string idSkin, std::string namaSkin, int kelangka
 void insertLastWeapon(ListWeapon &L, adrWeapon p);
 void insertLastSkin(adrWeapon p, adrSkin q);
 
+void initializeData(ListWeapon &L);
+
 void deleteWeapon(ListWeapon &L, std::string namaWeapon);
 void emptyListSkin(adrWeapon p);
 void deleteSkin(ListWeapon &L, std::string namaWeapon, std::string namaSkin);
@@ -61,5 +63,6 @@ adrSkin getHighestRaritySkin(adrWeapon p);
 adrSkin getLowestRaritySkin(adrWeapon p);
 
 void displayList(ListWeapon L);
+void displayWeaponDetail(adrWeapon p);
 
 #endif // FREEFIRE_H_INCLUDED
