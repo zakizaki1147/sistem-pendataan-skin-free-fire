@@ -12,7 +12,7 @@ int main() {
 
     cout << "[!] Selamat Datang di Sistem Pendataan Skin Free Fire!\n" << endl;
     while (status){
-        cout << "[i] Daftar Menu:\n[-] 1. Tampilkan Semua Weapon\n[-] 2. Tambah Weapon\n[-] 3. Hapus Weapon\n[-] 4. Cari Weapon\n[-] 5. Tambah Skin\n[-] 6. Hapus Skin\n[-] 7. Cari Skin\n[-] 0. Keluar dari Sistem" << endl;
+        cout << "[i] Daftar Menu:\n[-] 1. Tampilkan Semua Weapon\n[-] 2. Tambah Weapon\n[-] 3. Hapus Weapon\n[-] 4. Cari Weapon\n[-] 5. Tambah      Skin\n[-] 6. Hapus Skin\n[-] 7. Cari Skin\n[-] 8. hitung total weapon\n[-] 9. hitung total skin\n[-] 10. hitung total skin di satu weapon\n[-] 11. cari kelangkaan skin tertinggi dan terendah\n[-] 0. Keluar dari Sistem" << endl;
         cout << "\n[i] Silakan pilih menu yang tersedia:\n[>] ";
         cin >> pilihan;
         while (pilihan < 0 || pilihan > 12) {
@@ -134,6 +134,35 @@ int main() {
                     break;
                 }
                 // delete skin
+                string dicari;
+                cout << "[-] Masukkan nama weapon:\n[>] ";
+                cin >> dicari;
+                adrWeapon p = searchWeapon(L, dicari);
+                if (p != nullptr) {
+                    cout << "\n[i] Informasi weapon yang ditemukan:" << endl;
+                    displayWeaponDetail(p);
+                    adrSkin r = p->firstSkin;
+
+                    if (isEmptySkin(r)) {
+                        cout << "[!] List Skin masih kosong! Silahkan tambah skin untuk weapon ini terlebih dahulu. \n" << endl;
+                        break;
+                    }
+
+                    string namaSkin;
+                    cout << "[-] Masukkan nama skin:\n[>] ";
+                    cin >> namaSkin;
+
+                    adrSkin q = searchSkin(p, namaSkin);
+                    if(q != nullptr){
+                        deleteSkin(L, dicari, namaSkin);
+                        cout << "\n[O] skin berhasil dihapus dari weapon! Kembali ke menu utama.\n" << endl;
+                    }else{
+                        cout << "[!] Skin yang dicari tidak ditemukan. \n" << endl;
+                    }
+
+                } else {
+                    cout << "\n[!] Data weapon tidak ditemukan! Kembali ke menu utama.\n" << endl;
+                }
                 break;
             }
             case 7: {
@@ -142,6 +171,34 @@ int main() {
                     break;
                 }
                 // search skin
+                string dicari;
+                cout << "[-] Masukkan nama weapon:\n[>] ";
+                cin >> dicari;
+                adrWeapon p = searchWeapon(L, dicari);
+                if (p != nullptr) {
+                    cout << "\n[i] Informasi weapon yang ditemukan:" << endl;
+                    displayWeaponDetail(p);
+                    adrSkin r = p->firstSkin;
+
+                    if (isEmptySkin(r)) {
+                        cout << "[!] List Skin masih kosong! Silahkan tambah skin untuk weapon ini terlebih dahulu. \n" << endl;
+                        break;
+                    }
+
+                    string namaSkin;
+                    cout << "[-] Masukkan nama skin:\n[>] ";
+                    cin >> namaSkin;
+
+                    adrSkin q = searchSkin(p, namaSkin);
+                    if(q != nullptr){
+                        cout << "[!] Skin dengan nama " << q->info.namaSkin << " ditemukan! \n" << endl;
+                    }else{
+                        cout << "[!] Skin yang dicari tidak ditemukan. \n" << endl;
+                    }
+
+                } else {
+                    cout << "\n[!] Data weapon tidak ditemukan! Kembali ke menu utama.\n" << endl;
+                }
                 break;
             }
             case 8: {
@@ -150,6 +207,8 @@ int main() {
                     break;
                 }
                 // count total weapon
+                cout << "[!] Total Weapon : " << countTotalWeapon(L) << " \n"<< endl;
+
                 break;
             }
             case 9: {
@@ -158,6 +217,8 @@ int main() {
                     break;
                 }
                 // count total skin
+                cout << "[!] Total Skin : " << countTotalSkin(L) << " \n"<< endl;
+
                 break;
             }
             case 10: {
@@ -166,14 +227,43 @@ int main() {
                     break;
                 }
                 // count skin by weapon
+                string dicari;
+                cout << "[-] Masukkan nama weapon:\n[>] ";
+                cin >> dicari;
+                adrWeapon p = searchWeapon(L, dicari);
+                if (p != nullptr) {
+                    cout << "[!] Total Skin Senjata " << p->info.namaWeapon << ": " << countSkinByWeapon(p) << " \n"<< endl;
+                } else {
+                    cout << "\n[!] Data weapon tidak ditemukan! Kembali ke menu utama.\n" << endl;
+                }
                 break;
             }
             case 11: {
                 if (isEmptyWeapon(L)) {
-                    cout << "[!] List weapon masih kosong! Silakan tambah weapon terlebih dahulu.\n" << endl;
+                    cout << "[!] List weapon masih kosong! Silakan tambah weapon terlebih dahulu.l" << endl;
                     break;
                 }
                 // get highest dan lowest rarity skin
+                string dicari;
+                cout << "[-] Masukkan nama weapon:\n[>] ";
+                cin >> dicari;
+                adrWeapon p = searchWeapon(L, dicari);
+                if (p != nullptr) {
+                    adrSkin highest = getHighestRaritySkin(p);
+                    adrSkin lowest = getLowestRaritySkin(p);
+                    cout << "[!] Skin dengan kelangkaan tertinggi : " << endl;
+                    cout << "    [-] ID Skin: " << highest->info.idSkin << endl;
+                    cout << "    [-] Nama Skin: " << highest->info.namaSkin << endl;
+                    cout << "    [-] Kelangkaan Skin: " << highest->info.kelangkaan << endl;
+
+                    cout << "[!] Skin dengan kelangkaan terendah : " << endl;
+                    cout << "    [-] ID Skin: " << lowest->info.idSkin << endl;
+                    cout << "    [-] Nama Skin: " << lowest->info.namaSkin << endl;
+                    cout << "    [-] Kelangkaan Skin: " << lowest->info.kelangkaan << endl;
+                } else {
+                    cout << "\n[!] Data weapon tidak ditemukan! Kembali ke menu utama.\n" << endl;
+                }
+
                 break;
             }
             case 0: {
