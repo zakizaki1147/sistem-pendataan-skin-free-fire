@@ -12,7 +12,7 @@ int main() {
 
     cout << "[!] Selamat Datang di Sistem Pendataan Skin Free Fire!\n" << endl;
     while (status){
-        cout << "[i] Daftar Menu:\n[-] 1. Tampilkan Semua Weapon\n[-] 2. Tambah Weapon\n[-] 3. Hapus Weapon\n[-] 4. Cari Weapon\n[-] 5. Tambah Skin\n[-] 6. Hapus Skin\n[-] 7. Cari Skin\n[-] 8. Hitung Total Weapon\n[-] 9. Hitung Total Skin\n[-] 10. Hitung Total Skin di Satu Weapon\n[-] 11. Cari Kelangkaan Skin Tertinggi dan Terendah\n[-] 0. Keluar dari Sistem" << endl;
+        cout << "[i] Daftar Menu:\n[-] 1. Tampilkan Semua Weapon\n[-] 2. Tambah Weapon\n[-] 3. Hapus Weapon\n[-] 4. Cari Weapon\n[-] 5. Tambah Skin\n[-] 6. Hapus Skin\n[-] 7. Cari Skin\n[-] 8. cari Kelangkaan Skin Tertinggi dan Terendah\n[-] 0. Keluar dari Sistem" << endl;
         cout << "\n[i] Silakan pilih menu yang tersedia:\n[>] ";
         cin >> pilihan;
         cout << endl;
@@ -24,6 +24,9 @@ int main() {
                 }
 
                 displayList(L);
+
+                cout << "[!] Total skin yang tersimpan: " << countTotalSkin(L) << endl;
+                cout << "[!] Total weapon yang tersimpan: " << countTotalWeapon(L) << " \n"<< endl;
                 break;
             }
             case 2: {
@@ -83,6 +86,13 @@ int main() {
                 if (p != nullptr) {
                     cout << "\n[i] Informasi weapon yang ditemukan:" << endl;
                     displayWeaponDetail(p);
+
+                    adrWeapon p = searchWeapon(L, dicari);
+                    if (p != nullptr) {
+                        cout << "\n[!] Total skin yang dimiliki " << p->info.namaWeapon << ": " << countSkinByWeapon(p) << " \n"<< endl;
+                    } else {
+                        cout << "\n[!] Data skin tidak ditemukan! silahkan isi skin terlebih dahulu \n" << endl;
+                    }
                 } else {
                     cout << "\n[!] Data weapon tidak ditemukan! Kembali ke menu utama.\n" << endl;
                 }
@@ -197,43 +207,6 @@ int main() {
                 break;
             }
             case 8: {
-                if (isEmptyWeapon(L)) {
-                    cout << "[!] List weapon masih kosong! Silakan tambah weapon terlebih dahulu.\n" << endl;
-                    break;
-                }
-                // count total weapon
-                cout << "[!] Total weapon yang tersimpan: " << countTotalWeapon(L) << " \n"<< endl;
-
-                break;
-            }
-            case 9: {
-                if (isEmptyWeapon(L)) {
-                    cout << "[!] List weapon masih kosong! Silakan tambah weapon terlebih dahulu.\n" << endl;
-                    break;
-                }
-                // count total skin
-                cout << "[!] Total skin yang tersimpan: " << countTotalSkin(L) << " \n"<< endl;
-
-                break;
-            }
-            case 10: {
-                if (isEmptyWeapon(L)) {
-                    cout << "[!] List weapon masih kosong! Silakan tambah weapon terlebih dahulu.\n" << endl;
-                    break;
-                }
-                // count skin by weapon
-                string dicari;
-                cout << "[-] Masukkan nama weapon:\n[>] ";
-                cin >> dicari;
-                adrWeapon p = searchWeapon(L, dicari);
-                if (p != nullptr) {
-                    cout << "\n[!] Total skin yang dimiliki " << p->info.namaWeapon << ": " << countSkinByWeapon(p) << " \n"<< endl;
-                } else {
-                    cout << "\n[!] Data weapon tidak ditemukan! Kembali ke menu utama.\n" << endl;
-                }
-                break;
-            }
-            case 11: {
                 if (isEmptyWeapon(L)) {
                     cout << "[!] List weapon masih kosong! Silakan tambah weapon terlebih dahulu.l" << endl;
                     break;
