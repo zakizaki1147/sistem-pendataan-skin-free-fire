@@ -83,8 +83,8 @@ void initializeData(ListWeapon &L) {
     insertLastSkin(p3, q5);
 }
 
-void deleteWeapon(ListWeapon &L, string namaWeapon) {
-    adrWeapon p = searchWeapon(L, namaWeapon);
+void deleteWeapon(ListWeapon &L, string dihapusWeapon) {
+    adrWeapon p = searchWeapon(L, dihapusWeapon);
     if (p == nullptr) {
         return;
     }
@@ -122,10 +122,10 @@ void emptyListSkin(adrWeapon p) {
     }
 }
 
-void deleteSkin(ListWeapon &L, string namaWeapon, string namaSkin) {
+void deleteSkin(ListWeapon &L, string dicariWeapon, string dihapusSkin) {
     adrWeapon p;
 
-    p = searchWeapon(L, namaWeapon);
+    p = searchWeapon(L, dicariWeapon);
     if (p == nullptr || p->firstSkin == nullptr) {
         return;
     }
@@ -133,7 +133,7 @@ void deleteSkin(ListWeapon &L, string namaWeapon, string namaSkin) {
     adrSkin curr = p->firstSkin;
     adrSkin prevSkin = nullptr;
 
-    while (curr != nullptr && curr->info.namaSkin != namaSkin) {
+    while (curr != nullptr && (curr->info.namaSkin != dihapusSkin && curr->info.idSkin != dihapusSkin)) {
         prevSkin = curr;
         curr = curr->next;
     }
@@ -148,10 +148,10 @@ void deleteSkin(ListWeapon &L, string namaWeapon, string namaSkin) {
     }
 }
 
-adrWeapon searchWeapon(ListWeapon L, string namaWeapon) {
+adrWeapon searchWeapon(ListWeapon L, string dicariWeapon) {
     adrWeapon p = L.first;
     while (p != nullptr){
-        if (p->info.namaWeapon == namaWeapon) {
+        if (p->info.namaWeapon == dicariWeapon || p->info.idWeapon == dicariWeapon) {
             return p;
         }
         p = p->next;
@@ -159,17 +159,16 @@ adrWeapon searchWeapon(ListWeapon L, string namaWeapon) {
     return nullptr;
 }
 
-adrSkin searchSkin(adrWeapon p, string namaSkin) {
-    adrSkin q;
-
+adrSkin searchSkin(adrWeapon p, string dicariSkin) {
     if (p == nullptr) {
         return nullptr;
     }
 
+    adrSkin q;
     q = p->firstSkin;
 
     while (q != nullptr) {
-        if (q->info.namaSkin == namaSkin) {
+        if (q->info.namaSkin == dicariSkin || q->info.idSkin == dicariSkin) {
             return q;
         }
         q = q->next;
@@ -179,8 +178,8 @@ adrSkin searchSkin(adrWeapon p, string namaSkin) {
 
 int countTotalWeapon(ListWeapon L) {
     adrWeapon p;
-    int sum = 0;
     p = L.first;
+    int sum = 0;
 
     while (p != nullptr) {
         sum++;
@@ -262,7 +261,6 @@ adrSkin getLowestRaritySkin(adrWeapon p) {
 void displayList(ListWeapon L) {
     adrWeapon p;
     p = L.first;
-    adrSkin q;
     int i = 1;
 
     while (p != nullptr) {

@@ -48,12 +48,12 @@ void insertLastSkin(adrWeapon p, adrSkin q);
 
 void initializeData(ListWeapon &L);
 
-void deleteWeapon(ListWeapon &L, std::string namaWeapon);
+void deleteWeapon(ListWeapon &L, std::string dihapusWeapon);
 void emptyListSkin(adrWeapon p);
-void deleteSkin(ListWeapon &L, std::string namaWeapon, std::string namaSkin);
+void deleteSkin(ListWeapon &L, std::string dicariWeapon, std::string dihapusSkin);
 
-adrWeapon searchWeapon(ListWeapon L, std::string namaWeapon);
-adrSkin searchSkin(adrWeapon p, std::string namaSkin);
+adrWeapon searchWeapon(ListWeapon L, std::string dicariWeapon);
+adrSkin searchSkin(adrWeapon p, std::string dicariSkin);
 
 int countTotalWeapon(ListWeapon L);
 int countTotalSkin(ListWeapon L);
