@@ -130,21 +130,21 @@ void deleteSkin(ListWeapon &L, string dicariWeapon, string dihapusSkin) {
         return;
     }
 
-    adrSkin curr = p->firstSkin;
+    adrSkin q = p->firstSkin;
     adrSkin prevSkin = nullptr;
 
-    while (curr != nullptr && (curr->info.namaSkin != dihapusSkin && curr->info.idSkin != dihapusSkin)) {
-        prevSkin = curr;
-        curr = curr->next;
+    while (q != nullptr && (q->info.namaSkin != dihapusSkin && q->info.idSkin != dihapusSkin)) {
+        prevSkin = q;
+        q = q->next;
     }
 
-    if (curr != nullptr) {
+    if (q != nullptr) {
         if (prevSkin == nullptr) {
-            p->firstSkin = curr->next;
+            p->firstSkin = q->next;
         } else {
-            prevSkin->next = curr->next;
+            prevSkin->next = q->next;
         }
-        curr->next = nullptr;
+        q->next = nullptr;
     }
 }
 
@@ -191,9 +191,9 @@ int countTotalWeapon(ListWeapon L) {
 
 int countTotalSkin(ListWeapon L) {
     adrWeapon p;
-    adrSkin q;
-    int sum = 0;
     p = L.first;
+    adrSkin q = nullptr;
+    int sum = 0;
 
     while (p != nullptr) {
         q = p->firstSkin;
@@ -209,7 +209,7 @@ int countTotalSkin(ListWeapon L) {
 
 int countSkinByWeapon(adrWeapon p) {
     int sum = 0;
-    adrSkin q;
+    adrSkin q = nullptr;
 
     if (p != nullptr) {
         q = p->firstSkin;

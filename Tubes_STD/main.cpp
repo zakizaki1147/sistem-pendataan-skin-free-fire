@@ -12,12 +12,12 @@ int main() {
 
     cout << "[!] Selamat Datang di Sistem Pendataan Skin Free Fire!\n" << endl;
     while (status){
-        cout << "[i] Daftar Menu:\n[-] 1. Tampilkan Semua Weapon\n[-] 2. Tambah Weapon\n[-] 3. Hapus Weapon\n[-] 4. Cari Weapon\n[-] 5. Tambah Skin\n[-] 6. Hapus Skin\n[-] 7. Cari Skin\n[-] 8. Cari Kelangkaan Skin Tertinggi dan Terendah\n[-] 0. Keluar dari Sistem" << endl;
+        cout << "[i] Daftar Menu:\n[-] 1. Tampilkan Semua Weapon dan Skin\n[-] 2. Tambah Weapon\n[-] 3. Hapus Weapon\n[-] 4. Cari Weapon\n[-] 5. Tambah Skin\n[-] 6. Hapus Skin\n[-] 7. Cari Skin\n[-] 8. Cari Kelangkaan Skin Tertinggi dan Terendah\n[-] 0. Keluar dari Sistem" << endl;
         cout << "\n[i] Silakan pilih menu yang tersedia:\n[>] ";
         cin >> pilihan;
         cout << endl;
         switch (pilihan) {
-            case 1: { // TAMPILKAN SEMUA WEAPON DAN SKIN-NYA
+            case 1: { // MENU TAMPILKAN SEMUA WEAPON DAN SKIN-NYA
                 if (isEmptyWeapon(L)) {
                     cout << "[!] List weapon masih kosong! Silakan tambah weapon terlebih dahulu.\n" << endl;
                     break;
@@ -29,7 +29,7 @@ int main() {
                 cout << "[i] Total weapon yang tersimpan: " << countTotalWeapon(L) << " \n"<< endl;
                 break;
             }
-            case 2: { // TAMBAH WEAPON
+            case 2: { // MENU TAMBAH WEAPON
                 string idWeaponBaru, namaWeaponBaru, jenisBaru;
                 cout << "[-] Masukkan ID weapon baru:\n[>] ";
                 cin >> idWeaponBaru;
@@ -54,7 +54,7 @@ int main() {
                 cout << "\n[O] Data weapon berhasil ditambahkan! Kembali ke menu utama.\n" << endl;
                 break;
             }
-            case 3: { // HAPUS WEAPON
+            case 3: { // MENU HAPUS WEAPON
                 if (isEmptyWeapon(L)) {
                     cout << "[!] List weapon masih kosong! Silakan tambah weapon terlebih dahulu.\n" << endl;
                     break;
@@ -87,7 +87,7 @@ int main() {
                 }
                 break;
             }
-            case 4: { // CARI WEAPON
+            case 4: { // MENU CARI WEAPON
                 if (isEmptyWeapon(L)) {
                     cout << "[!] List weapon masih kosong! Silakan tambah weapon terlebih dahulu.\n" << endl;
                     break;
@@ -108,7 +108,7 @@ int main() {
                 }
                 break;
             }
-            case 5: { // TAMBAH SKIN
+            case 5: { // MENU TAMBAH SKIN
                 if (isEmptyWeapon(L)) {
                     cout << "[!] List weapon masih kosong! Silakan tambah weapon terlebih dahulu.\n" << endl;
                     break;
@@ -130,15 +130,15 @@ int main() {
                     bool isDuplicate = true;
                     while (isDuplicate) {
                         isDuplicate = false;
-                        adrWeapon curr = L.first;
+                        adrWeapon q = L.first;
 
-                        while (curr != nullptr) {
-                            adrSkin ditemukan = searchSkin(curr, idSkinBaru);
+                        while (q != nullptr) {
+                            adrSkin ditemukan = searchSkin(q, idSkinBaru);
                             if (ditemukan != nullptr && ditemukan->info.idSkin == idSkinBaru) {
                                 isDuplicate = true;
                                 break;
                             }
-                            curr = curr->next;
+                            q = q->next;
                         }
                         if (isDuplicate) {
                             cout << "[!] Skin dengan ID tersebut sudah ada! Mohon masukkan ID yang berbeda.\n[>] ";
@@ -163,7 +163,7 @@ int main() {
 
                 break;
             }
-            case 6: { // HAPUS SKIN
+            case 6: { // MENU HAPUS SKIN
                 if (isEmptyWeapon(L)) {
                     cout << "[!] List weapon masih kosong! Silakan tambah weapon terlebih dahulu.\n" << endl;
                     break;
@@ -211,7 +211,7 @@ int main() {
                 }
                 break;
             }
-            case 7: { // CARI SKIN
+            case 7: { // MENU CARI SKIN
                 if (isEmptyWeapon(L)) {
                     cout << "[!] List weapon masih kosong! Silakan tambah weapon terlebih dahulu.\n" << endl;
                     break;
@@ -247,7 +247,7 @@ int main() {
                 }
                 break;
             }
-            case 8: { // LIHAT SKIN KELANGKAAN TERTINGGI DAN TERENDAH
+            case 8: { // MENU LIHAT SKIN KELANGKAAN TERTINGGI DAN TERENDAH
                 if (isEmptyWeapon(L)) {
                     cout << "[!] List weapon masih kosong! Silakan tambah weapon terlebih dahulu." << endl;
                     break;
@@ -295,12 +295,12 @@ int main() {
                 }
                 break;
             }
-            case 0: { // KELUAR DARI SISTEM
+            case 0: { // MENU KELUAR DARI SISTEM
                 cout << "[i] Keluar dari sistem. Jangan lupa login lagi ya :)" << endl;
                 status = false;
                 break;
             }
-            default: { // INPUT PILIHAN TIDAK VALID
+            default: { // MENU INPUT PILIHAN TIDAK VALID
                 cout << "[!] Pilihan tidak valid! Silakan coba lagi.\n" << endl;
                 break;
             }
