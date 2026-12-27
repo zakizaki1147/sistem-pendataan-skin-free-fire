@@ -69,7 +69,7 @@ int main() {
                     displayWeaponDetail(p);
 
                     int pilihan = 0;
-                    cout << "[!] Apakah anda yakin ingin menghapus weapon tersebut?\n[-] 1. Yakin\n[-] 2. Kembali" << endl;;
+                    cout << "[!] Apakah anda yakin ingin menghapus weapon tersebut?\n[-] 1. Yakin\n[-] 2. Kembali" << endl;
                     cout << "\n[i] Silakan pilih opsi yang tersedia:\n[>] ";
                     cin >> pilihan;
                     while (pilihan < 1 || pilihan > 2) {
@@ -190,7 +190,7 @@ int main() {
                     adrSkin q = searchSkin(p, dihapusSkin);
                     if (q != nullptr) {
                         int pilihan = 0;
-                        cout << "\n[!] Apakah anda yakin ingin menghapus skin tersebut?\n[-] 1. Yakin\n[-] 2. Kembali" << endl;;
+                        cout << "\n[!] Apakah anda yakin ingin menghapus skin tersebut?\n[-] 1. Yakin\n[-] 2. Kembali" << endl;
                         cout << "\n[i] Silakan pilih opsi yang tersedia:\n[>] ";
                         cin >> pilihan;
                         while (pilihan < 1 || pilihan > 2) {
@@ -249,7 +249,7 @@ int main() {
             }
             case 8: { // LIHAT SKIN KELANGKAAN TERTINGGI DAN TERENDAH
                 if (isEmptyWeapon(L)) {
-                    cout << "[!] List weapon masih kosong! Silakan tambah weapon terlebih dahulu.l" << endl;
+                    cout << "[!] List weapon masih kosong! Silakan tambah weapon terlebih dahulu." << endl;
                     break;
                 }
 
@@ -258,8 +258,12 @@ int main() {
                 cin >> dicariWeapon;
                 adrWeapon p = searchWeapon(L, dicariWeapon);
                 if (p != nullptr) {
-                    string highestKelangkaanStr, lowestKelangkaanStr = "";
+                    if (isEmptySkin(p->firstSkin)) {
+                        cout << "[!] List skin masih kosong! Silahkan tambah skin untuk weapon ini terlebih dahulu.\n" << endl;
+                        break;
+                    }
 
+                    string highestKelangkaanStr, lowestKelangkaanStr = "";
                     adrSkin highest = getHighestRaritySkin(p);
                     switch (highest->info.kelangkaan) {
                         case 1: highestKelangkaanStr = "Uncommon"; break;
@@ -292,7 +296,7 @@ int main() {
                 break;
             }
             case 0: { // KELUAR DARI SISTEM
-                cout << "[i] Keluar dari sistem. Jangan lupa login lagi ya :)" << endl;;
+                cout << "[i] Keluar dari sistem. Jangan lupa login lagi ya :)" << endl;
                 status = false;
                 break;
             }

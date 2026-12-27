@@ -49,7 +49,7 @@ void insertLastWeapon(ListWeapon &L, adrWeapon p) {
 
 void insertLastSkin(adrWeapon p, adrSkin q) {
     if (p != nullptr && q != nullptr) {
-        if (searchSkin(p, q->info.namaSkin) == nullptr) {
+        if (searchSkin(p, q->info.idSkin) == nullptr) {
             if (p->firstSkin != nullptr) {
                 adrSkin r;
                 r = p->firstSkin;
@@ -111,7 +111,7 @@ void deleteWeapon(ListWeapon &L, string dihapusWeapon) {
 }
 
 void emptyListSkin(adrWeapon p) {
-    if (p != nullptr) {
+    if (p == nullptr) {
         return;
     }
 
@@ -225,8 +225,8 @@ int countSkinByWeapon(adrWeapon p) {
 }
 
 adrSkin getHighestRaritySkin(adrWeapon p) {
-    adrSkin highest;
-    adrSkin q;
+    adrSkin highest = nullptr;
+    adrSkin q = nullptr;
 
     if (p != nullptr && p->firstSkin != nullptr) {
         highest = p->firstSkin;
@@ -242,8 +242,8 @@ adrSkin getHighestRaritySkin(adrWeapon p) {
 }
 
 adrSkin getLowestRaritySkin(adrWeapon p) {
-    adrSkin lowest;
-    adrSkin q;
+    adrSkin lowest = nullptr;
+    adrSkin q = nullptr;
 
     if (p != nullptr && p->firstSkin != nullptr) {
         lowest = p->firstSkin;
